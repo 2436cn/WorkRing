@@ -176,10 +176,10 @@
         <!-- 1. 中文版内容 -->
         <div id="content-zh" class="lang-content active">
             <h1>WorkRing 隐私政策</h1>
-            <div class="subtitle">生效日期：2026年10月20日 | 最近更新：2026年10月20日</div>
+            <div class="subtitle">生效日期：2026年10月20日 | 最近更新：2026年11月27日</div>
 
             <div class="highlight-box">
-                <strong>核心承诺：</strong> WorkRing 的核心动作 100% 运行于本地沙盒。我们不收集个人身份信息、不记录按键敲击、不上传屏幕画面；仅在您允许时发送完全匿名的聚合使用统计（TelemetryDeck，可随时关闭）。
+                <strong>核心承诺：</strong> WorkRing 的核心动作 100% 运行于本地 App Sandbox 沙盒，不申请辅助功能、输入监控、屏幕录制等任何敏感系统权限，绝不记录击键、屏幕画面、剪贴板或个人身份信息；仅在您允许时发送完全匿名的聚合使用统计（TelemetryDeck，可在设置中随时关闭）。
             </div>
 
             <p>欢迎使用 <strong>WorkRing</strong>（以下简称“我们”或“本应用”）。我们深知个人隐私对您的重要性，本政策向您详细说明本应用在数据收集、处理、敏感权限使用及存储方面的做法与合规规范。</p>
@@ -188,20 +188,21 @@
             <ul>
                 <li><strong>零个人可识别信息收集</strong>：本应用不收集您的姓名、电话、电子邮件、通讯录、物理位置或硬件设备序列号。</li>
                 <li><strong>零击键与输入内容记录</strong>：本应用虽响应全局快捷键以唤出动作轮盘，但绝不监听、记录、存储或分析您键入的任何文字、密码或剪贴板隐私。</li>
-                <li><strong>零屏幕像素外发与云端分析</strong>：内置的“区域截图”与“全屏截图”功能完全依赖本地 macOS 原生 API 完成图像截取，图像数据直接存入系统剪贴板，绝无任何向第三方服务器外发的行为。</li>
+                <li><strong>零屏幕像素外发与云端分析</strong>：内置的“区域截图”与“全屏截图”动作直接调用 macOS 系统自带的「截屏」工具（Screenshot.app），由您亲手框选或触发，图像数据仅存入系统剪贴板；本应用全程不触碰屏幕像素，绝无任何向第三方服务器外发的行为。</li>
                 <li><strong>完全匿名的聚合使用统计（TelemetryDeck）</strong>：本应用集成 TelemetryDeck 匿名统计服务，仅在您允许的情况下（可在「设置 → 通用 → 隐私与数据透明度」随时关闭）发送完全匿名的聚合使用统计信号（如应用启动、轮盘唤起方式、动作类型分类、购买漏斗状态等枚举型参数）。统计不含任何屏幕、按键、剪贴板、文件路径、URL、应用名、Apple ID 或设备标识符，无法与个人身份关联（未链接、不追踪）。除此之外未集成任何广告或追踪 SDK。</li>
             </ul>
 
-            <h2>二、 系统敏感权限申请与使用目的说明</h2>
-            <p>为了在 macOS 上提供流畅的径向动作轮盘体验，本应用会在必要时向您申请以下系统权限。所有权限均遵循苹果官方规范，必须由您在系统设置中主动授予后方可生效：</p>
+            <h2>二、 零敏感系统权限（纯沙盒保证）</h2>
+            <p>WorkRing macOS 版严格运行于 Apple App Sandbox 沙盒环境中，全部功能仅使用苹果官方公开 SDK 实现，<strong>绝不向系统申请以下任何敏感权限</strong>：</p>
             <ul>
-                <li><strong>辅助功能权限 (Accessibility API)</strong>：
-                    <br><em>使用目的</em>：作为精细操作疲劳（RSI）与高效多任务切换的辅助导航技术，用于向您指定的当前活跃窗口分发动作快捷键，以及响应鼠标中键/侧键的一键呼出指令。
-                    <br><em>合规说明</em>：完全在本地沙盒环境中受控调用，绝不探测或枚举不相关的系统后台窗口。
+                <li><strong>零辅助功能 / 输入监控权限 (Accessibility / Input Monitoring)</strong>：
+                    <br>本应用绝不请求、也无需 macOS 辅助功能或输入监控权限。动作轮盘仅通过系统原生机制为您配置的快捷动作服务，绝不监听、记录或模拟您的键盘输入，也不会出现任何“想使用辅助功能来控制这台电脑”的系统弹窗。
                 </li>
-                <li><strong>屏幕录制权限 (Screen Recording)</strong>：
-                    <br><em>使用目的</em>：仅当您在动作轮盘中主动点击触发“区域截图”或“全屏截图”功能时，系统用于捕获指定显示区域的像素。
-                    <br><em>合规说明</em>：严禁任何后台静默录制、定时截屏或任何形式的云端回传。
+                <li><strong>零屏幕录制权限 (Screen Recording)</strong>：
+                    <br>截图动作直接唤起 macOS 系统自带的「截屏」工具（Screenshot.app），像素采集与存储完全由系统在您的操作下完成，本应用全程零触碰屏幕像素，绝无后台静默录制、定时截屏或云端回传。
+                </li>
+                <li><strong>零其他敏感权限</strong>：
+                    <br>不申请定位、通讯录、照片、麦克风、摄像头、完全磁盘访问等任何其他敏感权限。
                 </li>
             </ul>
 
@@ -237,10 +238,10 @@
         <!-- 2. 英文版内容 (English Version) -->
         <div id="content-en" class="lang-content">
             <h1>WorkRing Privacy Policy</h1>
-            <div class="subtitle">Effective Date: October 20, 2026 | Last Updated: October 20, 2026</div>
+            <div class="subtitle">Effective Date: October 20, 2026 | Last Updated: November 27, 2026</div>
 
             <div class="highlight-box">
-                <strong>Core Commitment:</strong> WorkRing is a 100% on-device macOS productivity and assistive navigation tool. We do not collect personal data, log keystrokes, capture background screen contents, or track your activities online.
+                <strong>Core Commitment:</strong> WorkRing's core actions run 100% inside the local macOS App Sandbox. The app never requests Accessibility, Input Monitoring, Screen Recording, or any other sensitive system permission, and never records keystrokes, screen content, clipboard data, or personally identifiable information. With your consent only, it sends fully anonymous, aggregated usage statistics via TelemetryDeck (can be turned off anytime in Settings).
             </div>
 
             <p>Welcome to <strong>WorkRing</strong> ("we", "us", or "our application"). We take user privacy and data security very seriously. This Privacy Policy describes how WorkRing handles information, permissions, and local storage on macOS.</p>
@@ -249,20 +250,21 @@
             <ul>
                 <li><strong>Zero Personally Identifiable Information (PII)</strong>: We do not collect names, phone numbers, email addresses, contact lists, GPS locations, or unique hardware identifiers.</li>
                 <li><strong>Zero Keystroke Logging</strong>: While the app registers global hotkeys to summon the radial menu, it never logs, monitors, stores, or analyzes what you type, passwords, or clipboard history.</li>
-                <li><strong>Zero Screen Telemetry or Cloud Uploads</strong>: The built-in "Area Screenshot" and "Full Screen Capture" features rely entirely on macOS native APIs. Screen pixel data is copied directly to your system clipboard for immediate pasting and is never uploaded anywhere.</li>
+                <li><strong>Zero Screen Telemetry or Cloud Uploads</strong>: The built-in "Area Screenshot" and "Full Screen Capture" actions simply launch macOS's native Screenshot utility (Screenshot.app), where you select the region yourself. Image data goes straight to your system clipboard; the app never touches screen pixels and never uploads screen content anywhere.</li>
                 <li><strong>Fully Anonymous Usage Statistics (TelemetryDeck)</strong>: With your consent (toggleable anytime in Settings → General → Privacy & Data Transparency), WorkRing sends fully anonymous, aggregated usage signals via TelemetryDeck containing only enum-type parameters (app launch, summon method, action category, purchase funnel state). Signals never include screen content, keystrokes, clipboard, file paths, URLs, app names, Apple ID, or device identifiers, and cannot be linked to your identity (not linked, no tracking). No other advertising or tracking SDKs are included.</li>
             </ul>
 
-            <h2>2. Sensitive macOS Permissions & Usage Reasons</h2>
-            <p>To deliver an instant radial action menu experience, WorkRing may request the following macOS system permissions. Each permission requires explicit user consent in macOS System Settings:</p>
+            <h2>2. Zero Sensitive System Permissions (Pure Sandbox Guarantee)</h2>
+            <p>WorkRing for macOS runs strictly inside the Apple App Sandbox and implements every feature using only official public SDKs. The app <strong>never requests any of the following sensitive permissions</strong>:</p>
             <ul>
-                <li><strong>Accessibility (AX API)</strong>:
-                    <br><em>Purpose</em>: Used as an assistive navigation technology for users managing motor fatigue (RSI) and multitasking overload, dispatching predefined shortcut actions to the frontmost window and capturing mouse middle/side button triggers.
-                    <br><em>Compliance</em>: Completely local, sandboxed, and strictly confined to user-configured shortcut dispatching.
+                <li><strong>Zero Accessibility / Input Monitoring</strong>:
+                    <br>The app never requests — and does not need — macOS Accessibility or Input Monitoring permissions. The radial menu serves only the shortcut actions you configure through native system mechanisms; it never listens to, records, or synthesizes your keyboard input, and no "wants to control this computer using accessibility features" system prompt will ever appear.
                 </li>
-                <li><strong>Screen Recording (Screen Capture API)</strong>:
-                    <br><em>Purpose</em>: Requested solely when you explicitly trigger the "Area Screenshot" or "Screen Capture" actions from the radial menu.
-                    <br><em>Compliance</em>: Background silent recording, periodic captures, and cloud synchronization are strictly prohibited.
+                <li><strong>Zero Screen Recording</strong>:
+                    <br>Screenshot actions invoke macOS's built-in Screenshot utility (Screenshot.app). Pixel capture and storage are performed entirely by the system under your direct control; the app never touches screen pixels, and background recording, scheduled captures, or cloud transfers are strictly prohibited.
+                </li>
+                <li><strong>Zero Other Sensitive Permissions</strong>:
+                    <br>No requests for Location, Contacts, Photos, Microphone, Camera, Full Disk Access, or any other sensitive capability.
                 </li>
             </ul>
 
@@ -298,10 +300,10 @@
         <!-- 3. 日语版内容 (Japanese Version) -->
         <div id="content-ja" class="lang-content">
             <h1>WorkRing プライバシーポリシー</h1>
-            <div class="subtitle">発効日：2026年10月20日 | 最終更新日：2026年10月20日</div>
+            <div class="subtitle">発効日：2026年10月20日 | 最終更新日：2026年11月27日</div>
 
             <div class="highlight-box">
-                <strong>基本方針：</strong> WorkRing のコア動作は 100% デバイス上でローカル実行されます。個人情報の収集、キーストロークの記録、画面の外部送信、トラッキングは一切行いません。ご許可いただいた場合のみ、完全に匿名化された集計利用統計を送信します（TelemetryDeck、いつでもオフ可能）。
+                <strong>基本方針：</strong> WorkRing のコア動作は 100% ローカルの App Sandbox 内で実行され、アクセシビリティ・入力モニタリング・画面収録などの機密システム権限を一切要求しません。キーストローク・画面・クリップボード・個人を特定できる情報の記録も一切行いません。ご許可いただいた場合のみ、完全に匿名化された集計利用統計を送信します（TelemetryDeck、設定でいつでもオフ可能）。
             </div>
 
             <p><strong>WorkRing</strong>（以下「本アプリ」または「当方」）をご利用いただきありがとうございます。当方はユーザーの皆様のプライバシー保護を最重要事項と考えております。本ポリシーでは、本アプリにおけるデータの取り扱い、アクセス権限の利用目的、およびローカル保存についてご説明します。</p>
@@ -310,20 +312,21 @@
             <ul>
                 <li><strong>個人を特定できる情報（PII）の不収集</strong>：お名前、電話番号、メールアドレス、連絡先リスト、位置情報、端末識別子などの個人情報を一切収集しません。</li>
                 <li><strong>キーストロークや入力履歴の非記録</strong>：ショートカットによるホイールメニューの呼び出しに対応していますが、入力された文字、パスワード、クリップボードの内容を監視・記録・保存・分析することは一切ありません。</li>
-                <li><strong>画面データの外部送信・クラウド連携の排除</strong>：内蔵の「範囲スクリーンショット」および「全画面スクリーンショット」は、macOS ネイティブ API のみを利用してローカルで完結し、クリップボードに直接保存されます。外部サーバーへの送信は一切行いません。</li>
+                <li><strong>画面データの外部送信・クラウド連携の排除</strong>：内蔵の「範囲スクリーンショット」および「全画面スクリーンショット」は、macOS 標準の「スクリーンショット」ツール（Screenshot.app）を起動し、お客様ご自身の操作で範囲を選択します。画像はクリップボードにのみ保存され、本アプリは画面ピクセルに一切触れず、外部サーバーへの送信も行いません。</li>
                 <li><strong>完全匿名の集計利用統計（TelemetryDeck）</strong>：本アプリはプライバシー重視の統計サービス TelemetryDeck を組み込んでおり、ご許可いただいた場合のみ（「設定 → 一般 → プライバシーと透明性」でいつでもオフ可能）、アプリ起動・ホイール呼び出し方法・アクション種別・購入ファネル状態などの列挙型パラメータのみの完全匿名シグナルを送信します。画面・キー入力・クリップボード・ファイルパス・URL・アプリ名・Apple ID・デバイス識別子は含まれず、個人と紐付けもされません（未リンク・非トラッキング）。その他の広告・トラッキング SDK は不使用です。</li>
             </ul>
 
-            <h2>二、 システム権限の要求および利用目的</h2>
-            <p>macOS 上で快適なラジアルメニュー体験を提供するため、本アプリは必要に応じて以下のシステム権限を要求します。すべての権限は Apple の公式ガイドラインに準拠し、システム設定にてユーザーご自身が明示的に許可した場合にのみ有効となります：</p>
+            <h2>二、 機密システム権限ゼロ（ピュアサンドボックス保証）</h2>
+            <p>WorkRing macOS 版は Apple App Sandbox 内で厳格に動作し、すべての機能を Apple 公式の公開 SDK のみで実装しています。以下の機密権限は<strong>一切要求しません</strong>：</p>
             <ul>
-                <li><strong>アクセシビリティ権限 (Accessibility API)</strong>：
-                    <br><em>利用目的</em>：操作疲労（RSI）の軽減や効率的なマルチタスク切り替えを支援するナビゲーション機能として、前面のアクティブなウィンドウへのショートカット操作の送信、およびマウス中ボタン・サイドボタンでのメニュー呼び出しに使用します。
-                    <br><em>準拠説明</em>：ローカルのサンドボックス環境内で制御され、無関係なバックグラウンドウィンドウの検知や列挙は一切行いません。
+                <li><strong>アクセシビリティ / 入力モニタリング権限ゼロ</strong>：
+                    <br>本アプリは macOS のアクセシビリティ権限や入力モニタリング権限を一切要求・必要としません。ホイールメニューはお客様が設定したショートカット動作をシステム標準の仕組みでのみ提供し、キーボード入力の監視・記録・合成は一切行いません。「アクセシビリティ機能を使用してこのコンピュータを制御しようとしています」というシステム警告が表示されることもありません。
                 </li>
-                <li><strong>画面収録権限 (Screen Recording)</strong>：
-                    <br><em>利用目的</em>：ホイールメニューから「範囲スクリーンショット」または「全画面スクリーンショット」を明示的に実行した場合にのみ、指定された領域のピクセルを取得するために使用します。
-                    <br><em>準拠説明</em>：バックグラウンドでの無断録画、定期的なキャプチャ、クラウドへの同期などは一切行われません。
+                <li><strong>画面収録権限ゼロ</strong>：
+                    <br>スクリーンショット動作は macOS 標準の「スクリーンショット」ツール（Screenshot.app）を呼び出します。ピクセルの取得と保存はすべてお客様の操作のもとでシステムが行い、本アプリが画面ピクセルに触れることはありません。バックグラウンドでの無断録画、定期的なキャプチャ、クラウドへの送信も一切行いません。
+                </li>
+                <li><strong>その他の機密権限ゼロ</strong>：
+                    <br>位置情報、連絡先、写真、マイク、カメラ、フルディスクアクセスなど、その他の機密権限も一切要求しません。
                 </li>
             </ul>
 
